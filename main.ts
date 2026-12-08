@@ -9,5 +9,12 @@ const entry = [
   "Why replay: Crumb layouts, wind, and ranger patrols change every run, so each 60-second run is a new route to your best haul.",
 ].join("\n");
 
+// The gate allows 1–800 characters; refuse loudly instead of
+// submitting an entry the scorer would mark invalid.
+if (entry.length < 1 || entry.length > 800) {
+  throw new Error(`entry is ${entry.length} characters, must be 1-800`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+console.log(`wrote /output/entry.txt (${entry.length} chars, 4 lines)`);
